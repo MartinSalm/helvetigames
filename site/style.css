@@ -115,6 +115,26 @@ h2 {
   opacity: 0.9;
 }
 
+.featured {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 20px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.featured h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.featured p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
 .projects {
   display: grid;
   gap: 12px;
