@@ -41,6 +41,10 @@ footer {
   padding: 0 16px;
 }
 
+main {
+  padding-bottom: 32px;
+}
+
 a {
   color: var(--accent);
 }
