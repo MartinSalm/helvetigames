@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="timeGuess.pageTitle">Swiss Time Guess · helvetigames.ch</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/i18n.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="site-name" href="/">helvetigames.ch</a>
+      <a class="github" href="https://github.com/MartinSalm">GitHub</a>
+      <select id="language" aria-label="Langue · Sprache · Lingua · Language">
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="en">English</option>
+      </select>
+    </header>
+    <main>
+      <p><a href="/" data-i18n="common.home">← Accueil</a></p>
+      <h1>Swiss Time Guess</h1>
+      <p class="lead" data-i18n="timeGuess.lead">
+        Un jeu quotidien : reconnaître un lieu suisse connu vu d'en haut, en noir et blanc, tel qu'il était en 1946.
+        Six essais ; chaque erreur montre le même lieu une année plus tard, avec la distance et la direction jusqu'à la
+        réponse.
+      </p>
+      <ul class="links">
+        <li><a href="/timeguess/" data-i18n="common.play">Jouer</a></li>
+        <li><a href="https://github.com/MartinSalm/swiss-time-guess" data-i18n="common.code">Le code sur GitHub</a></li>
+      </ul>
+
+      <h2 data-i18n="common.stack">Technique</h2>
+      <ul class="stack">
+        <li>Angular</li>
+        <li>Spring Boot</li>
+        <li>PostgreSQL</li>
+        <li>Flyway</li>
+        <li>Spock</li>
+        <li>Kubernetes (kind, k3s)</li>
+        <li>Argo CD</li>
+        <li>swisstopo</li>
+      </ul>
+
+      <h2 data-i18n="common.choices">Les choix</h2>
+      <div class="choices">
+        <section class="choice">
+          <h3 data-i18n="timeGuess.tilesTitle">Aucune carte chargée dans le navigateur</h3>
+          <p data-i18n="timeGuess.tilesText">
+            L'adresse d'une tuile de carte contient ses coordonnées : elle donnerait la réponse. Les images sont
+            préparées à l'avance et servies sous des noms neutres, et la réponse reste sur le serveur jusqu'à la fin de
+            la partie.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="timeGuess.onceTitle">Chaque image téléchargée une seule fois</h3>
+          <p data-i18n="timeGuess.onceText">
+            swisstopo peut limiter un usage excessif de ses services. Les 312 photos sont importées une fois et
+            stockées dans PostgreSQL, environ 250 kB chacune : des fichiers demanderaient un volume partagé par toutes
+            les copies de l'API.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="timeGuess.yearsTitle">Les années choisies lieu par lieu</h3>
+          <p data-i18n="timeGuess.yearsText">
+            Toutes les années n'existent pas partout, et certaines images ont des raccords visibles. Chaque lieu a donc
+            ses propres années, de 1946 à aujourd'hui.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="timeGuess.stateTitle">Une API sans état, une image pour trois usages</h3>
+          <p data-i18n="timeGuess.stateText">
+            Les parties vivent dans PostgreSQL : n'importe quelle copie de l'API peut répondre. La même image du
+            backend sert d'API, d'import des photos et de planification du défi du jour, selon un profil Spring. Les
+            deux tâches peuvent être relancées sans risque.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="timeGuess.kubernetesTitle">Kubernetes, exprès</h3>
+          <p data-i18n="timeGuess.kubernetesText">
+            Un jeu aussi petit n'en a pas besoin : Docker Compose suffirait. Ici, la plateforme est le but : apprendre
+            et montrer comment faire tourner une application sur Kubernetes, avec son infrastructure écrite en
+            Terraform.
+          </p>
+        </section>
+      </div>
+      <p class="lead" data-i18n="timeGuess.credit">Photos : Bundesamt für Landestopografie swisstopo.</p>
+    </main>
+    <footer>
+      <a href="https://github.com/MartinSalm/helvetigames" data-i18n="common.sourceOfThisSite">Le code de ce site</a>
+    </footer>
+  </body>
+</html>

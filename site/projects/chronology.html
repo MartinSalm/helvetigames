@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="chronology.pageTitle">Chronology · helvetigames.ch</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/i18n.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="site-name" href="/">helvetigames.ch</a>
+      <a class="github" href="https://github.com/MartinSalm">GitHub</a>
+      <select id="language" aria-label="Langue · Sprache · Lingua · Language">
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="en">English</option>
+      </select>
+    </header>
+    <main>
+      <p><a href="/" data-i18n="common.home">← Accueil</a></p>
+      <h1>Chronology</h1>
+      <p class="lead" data-i18n="chronology.lead">
+        Un jeu quotidien : cinq événements de l'histoire, de la politique et de la culture suisses, mélangés. Remets-les
+        dans l'ordre ; les cartes bien placées se verrouillent, et moins d'essais, c'est mieux au classement. À la fin,
+        chaque carte montre sa date, quelques phrases et sa source.
+      </p>
+      <ul class="links">
+        <li><a href="/chronology/" data-i18n="common.play">Jouer</a></li>
+        <li><a href="https://github.com/MartinSalm/chronology" data-i18n="common.code">Le code sur GitHub</a></li>
+      </ul>
+
+      <h2 data-i18n="common.stack">Technique</h2>
+      <ul class="stack">
+        <li>Angular</li>
+        <li>Spring Boot</li>
+        <li>PostgreSQL</li>
+        <li>Flyway</li>
+        <li>Spock</li>
+        <li>Kubernetes (kind, k3s)</li>
+        <li>Argo CD</li>
+      </ul>
+
+      <h2 data-i18n="common.choices">Les choix</h2>
+      <div class="choices">
+        <section class="choice">
+          <h3 data-i18n="chronology.deckTitle">Un jeu de cartes vérifié par un test</h3>
+          <p data-i18n="chronology.deckText">
+            Les événements sont dans un seul fichier : une date, un titre et quelques phrases en quatre langues, et la
+            page d'où vient la date. Un test vérifie chaque événement à la compilation : les quatre langues, une date
+            valide, un titre qui ne donne pas l'année, et assez d'événements dans chaque époque pour une année de parties.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="chronology.eraTitle">Des époques mélangées</h3>
+          <p data-i18n="chronology.eraText">
+            Chaque jour : trois événements d'une époque, et un de chacune de deux autres, jamais deux de la même année. Les époques :
+            avant 1800, 1800–1944, 1945–1989, depuis 1990.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="chronology.secretTitle">Rien à deviner dans le navigateur</h3>
+          <p data-i18n="chronology.secretText">
+            Le navigateur ne reçoit ni date, ni année, ni identifiant d'événement avant la fin. Le premier ordre est
+            mélangé au hasard et enregistré : on ne peut pas le calculer à partir de la date.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="chronology.sharedTitle">La base de données partagée dès le début</h3>
+          <p data-i18n="chronology.sharedText">
+            Le jeu n'a pas son propre PostgreSQL : il a une base et un utilisateur dans le PostgreSQL partagé du
+            serveur, et une seule copie du backend. Chaque jeu en plus coûte ainsi le moins de mémoire possible.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a href="https://github.com/MartinSalm/helvetigames" data-i18n="common.sourceOfThisSite">Le code de ce site</a>
+    </footer>
+  </body>
+</html>
