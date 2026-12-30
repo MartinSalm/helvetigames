@@ -34,8 +34,32 @@
 
       <h2 data-i18n="home.workTitle">Mon travail</h2>
       <p class="lead" data-i18n="home.workIntro">
-        Trois applications et le serveur qui les fait tourner. Chaque page explique les choix faits, et pourquoi.
+        La plateforme que j'ai construite, et les trois applications qui y tournent. Chaque page explique les choix
+        faits, et pourquoi.
       </p>
+      <article class="featured">
+        <h3 data-i18n="common.platform">La plateforme</h3>
+        <p data-i18n="home.platformDescription">
+          Un serveur Hetzner créé avec Terraform, qui fait tourner Kubernetes (k3s) pour tous ces sites : HTTPS
+          automatique, déploiement GitOps avec Argo CD, une base PostgreSQL partagée, et l'API Kubernetes fermée à
+          Internet.
+        </p>
+        <ul class="stack">
+          <li>Kubernetes (k3s)</li>
+          <li>Terraform</li>
+          <li>Argo CD</li>
+          <li>Gateway API</li>
+          <li>Traefik</li>
+          <li>cert-manager</li>
+          <li>GitHub Actions</li>
+          <li>PostgreSQL</li>
+          <li>Hetzner Cloud</li>
+        </ul>
+        <ul class="links">
+          <li><a href="/projects/platform" data-i18n="home.platformLink">L'architecture et les choix</a></li>
+          <li><a href="https://github.com/MartinSalm/portfolio-infra">GitHub</a></li>
+        </ul>
+      </article>
       <ul class="projects">
         <li>
           <h3>Swiss Rent vs Buy</h3>
@@ -69,17 +93,6 @@
             <li><a href="/projects/chronology" data-i18n="common.choices">Les choix</a></li>
             <li><a href="https://github.com/MartinSalm/chronology">GitHub</a></li>
             <li><a href="/chronology/" data-i18n="common.play">Jouer</a></li>
-          </ul>
-        </li>
-        <li>
-          <h3 data-i18n="common.platform">La plateforme</h3>
-          <p data-i18n="home.platformDescription">
-            Un seul petit serveur, créé avec Terraform, qui fait tourner Kubernetes pour tous ces sites. Argo CD y
-            déploie les jeux depuis Git.
-          </p>
-          <ul class="links">
-            <li><a href="/projects/platform" data-i18n="common.choices">Les choix</a></li>
-            <li><a href="https://github.com/MartinSalm/portfolio-infra">GitHub</a></li>
           </ul>
         </li>
       </ul>

@@ -8,10 +8,10 @@ This repository is the home page of the site, and an overview of how everything 
 
 | Project | What it is | Live | Code |
 |---|---|---|---|
+| **The platform** | One server, created with Terraform, running Kubernetes for all of them | | [portfolio-infra](https://github.com/MartinSalm/portfolio-infra) |
 | Swiss Time Guess | A daily game: recognise a Swiss place from an aerial photo taken in 1946 | [helvetigames.ch/timeguess](https://helvetigames.ch/timeguess/) | [swiss-time-guess](https://github.com/MartinSalm/swiss-time-guess) |
 | Chronology | A daily game: put five Swiss events in date order | [helvetigames.ch/chronology](https://helvetigames.ch/chronology/) | [chronology](https://github.com/MartinSalm/chronology) |
 | Swiss Rent vs Buy | A calculator that compares renting with buying a home in Switzerland | [rent-or-buy.ch](https://rent-or-buy.ch) | [swiss-rent-vs-buy](https://github.com/MartinSalm/swiss-rent-vs-buy) |
-| The platform | One server, created with Terraform, running Kubernetes for all of them | | [portfolio-infra](https://github.com/MartinSalm/portfolio-infra) |
 
 ## The platform
 
