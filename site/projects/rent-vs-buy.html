@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="rentVsBuy.pageTitle">Swiss Rent vs Buy · helvetigames.ch</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/i18n.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="site-name" href="/">helvetigames.ch</a>
+      <a class="github" href="https://github.com/MartinSalm">GitHub</a>
+      <select id="language" aria-label="Langue · Sprache · Lingua · Language">
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="en">English</option>
+      </select>
+    </header>
+    <main>
+      <p><a href="/" data-i18n="common.home">← Accueil</a></p>
+      <h1>Swiss Rent vs Buy</h1>
+      <p class="lead" data-i18n="rentVsBuy.lead">
+        Un calculateur qui compare la location et l'achat d'un logement en Suisse, avec les règles des banques suisses,
+        les frais de chaque canton et la réforme de 2029 qui supprime la valeur locative.
+      </p>
+      <ul class="links">
+        <li><a href="https://rent-or-buy.ch" data-i18n="common.openSite">Ouvrir le site</a></li>
+        <li><a href="https://github.com/MartinSalm/swiss-rent-vs-buy" data-i18n="common.code">Le code sur GitHub</a></li>
+      </ul>
+
+      <h2 data-i18n="common.stack">Technique</h2>
+      <ul class="stack">
+        <li>Spring Boot</li>
+        <li>Angular</li>
+        <li>PostgreSQL</li>
+        <li>Flyway</li>
+        <li>Spock</li>
+        <li>Docker</li>
+        <li>Kubernetes (k3s)</li>
+        <li>GitHub Actions</li>
+      </ul>
+
+      <h2 data-i18n="common.choices">Les choix</h2>
+      <div class="choices">
+        <section class="choice">
+          <h3 data-i18n="rentVsBuy.whyTitle">Pourquoi ce projet</h3>
+          <p data-i18n="rentVsBuy.whyText">
+            Presque tout le monde en Suisse se pose la question, et les calculateurs génériques gèrent mal les règles
+            suisses. Dès le 1<sup>er</sup> janvier 2029, la valeur locative n'est plus imposée et les intérêts
+            hypothécaires ne sont plus déductibles : un acheteur d'aujourd'hui vit deux régimes fiscaux.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="rentVsBuy.sourcesTitle">Chaque chiffre a une source</h3>
+          <p data-i18n="rentVsBuy.sourcesText">
+            Aucun taux, seuil ou pourcentage n'est écrit dans le code : tous viennent d'une source vérifiée et sont
+            stockés comme données versionnées. Les frais d'achat et de notaire des 26 cantons sont vérifiés, avec une
+            estimation là où aucun montant officiel n'existe.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="rentVsBuy.databaseTitle">Une base de données qui mérite sa place</h3>
+          <p data-i18n="rentVsBuy.databaseText">
+            Un calculateur n'a presque pas d'état. La base PostgreSQL garde les paramètres de référence, chacun avec sa
+            date d'entrée en vigueur, et Flyway les fait évoluer comme du code.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="rentVsBuy.estimateTitle">Des estimations, pas des promesses</h3>
+          <p data-i18n="rentVsBuy.estimateText">
+            Un mauvais chiffre peut pousser à une grosse décision. Les résultats sont donc présentés comme des
+            estimations, avec leurs hypothèses.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="rentVsBuy.deployTitle">Déployé à chaque merge</h3>
+          <p data-i18n="rentVsBuy.deployText">
+            Chaque merge sur <code>main</code> qui passe la CI est déployé sur le serveur partagé. La CI passe par un
+            tunnel SSH : sa clé ne peut ouvrir que ce tunnel, et son compte Kubernetes ne peut déployer que dans
+            l'espace de l'application, sans lire les secrets.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a href="https://github.com/MartinSalm/helvetigames" data-i18n="common.sourceOfThisSite">Le code de ce site</a>
+    </footer>
+  </body>
+</html>

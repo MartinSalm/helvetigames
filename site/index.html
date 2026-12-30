@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="home.pageTitle">helvetigames.ch · Jeux suisses et projets</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/i18n.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="site-name" href="/">helvetigames.ch</a>
+      <a class="github" href="https://github.com/MartinSalm">GitHub</a>
+      <select id="language" aria-label="Langue · Sprache · Lingua · Language">
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="en">English</option>
+      </select>
+    </header>
+    <main>
+      <h1 data-i18n="home.title">Jouer</h1>
+      <div class="games">
+        <a class="game" href="/timeguess/">
+          <strong>Swiss Time Guess</strong>
+          <span data-i18n="home.timeGuessLine">Trouve le lieu à partir de photos</span>
+        </a>
+        <a class="game" href="/chronology/">
+          <strong>Chronology</strong>
+          <span data-i18n="home.chronologyLine">Remets 5 événements suisses dans l'ordre</span>
+        </a>
+      </div>
+
+      <h2 data-i18n="home.workTitle">Mon travail</h2>
+      <p class="lead" data-i18n="home.workIntro">
+        Trois applications et le serveur qui les fait tourner. Chaque page explique les choix faits, et pourquoi.
+      </p>
+      <ul class="projects">
+        <li>
+          <h3>Swiss Rent vs Buy</h3>
+          <p data-i18n="home.rentVsBuyLine">
+            Louer ou acheter un logement en Suisse : un calculateur avec les règles des banques suisses, les frais de
+            chaque canton et la fin de la valeur locative en 2029.
+          </p>
+          <ul class="links">
+            <li><a href="/projects/rent-vs-buy" data-i18n="common.choices">Les choix</a></li>
+            <li><a href="https://github.com/MartinSalm/swiss-rent-vs-buy">GitHub</a></li>
+            <li><a href="https://rent-or-buy.ch">rent-or-buy.ch</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3>Swiss Time Guess</h3>
+          <p data-i18n="home.timeGuessDescription">
+            Un jeu quotidien : reconnaître un lieu suisse sur une photo aérienne de 1946.
+          </p>
+          <ul class="links">
+            <li><a href="/projects/time-guess" data-i18n="common.choices">Les choix</a></li>
+            <li><a href="https://github.com/MartinSalm/swiss-time-guess">GitHub</a></li>
+            <li><a href="/timeguess/" data-i18n="common.play">Jouer</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3>Chronology</h3>
+          <p data-i18n="home.chronologyDescription">
+            Un jeu quotidien : remettre dans l'ordre cinq événements de l'histoire suisse.
+          </p>
+          <ul class="links">
+            <li><a href="/projects/chronology" data-i18n="common.choices">Les choix</a></li>
+            <li><a href="https://github.com/MartinSalm/chronology">GitHub</a></li>
+            <li><a href="/chronology/" data-i18n="common.play">Jouer</a></li>
+          </ul>
+        </li>
+        <li>
+          <h3 data-i18n="common.platform">La plateforme</h3>
+          <p data-i18n="home.platformDescription">
+            Un seul petit serveur, créé avec Terraform, qui fait tourner Kubernetes pour tous ces sites. Argo CD y
+            déploie les jeux depuis Git.
+          </p>
+          <ul class="links">
+            <li><a href="/projects/platform" data-i18n="common.choices">Les choix</a></li>
+            <li><a href="https://github.com/MartinSalm/portfolio-infra">GitHub</a></li>
+          </ul>
+        </li>
+      </ul>
+    </main>
+    <footer>
+      <a href="https://github.com/MartinSalm/helvetigames" data-i18n="common.sourceOfThisSite">Le code de ce site</a>
+    </footer>
+  </body>
+</html>

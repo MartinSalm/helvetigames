@@ -1,0 +1,230 @@
+:root {
+  color-scheme: light dark;
+  --background: #e7ebe6;
+  --surface: #f6f8f5;
+  --border: #cfd7cf;
+  --text: #1c2321;
+  --muted: #56615c;
+  --accent: #22604a;
+  --accent-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141a18;
+    --surface: #1d2522;
+    --border: #33403b;
+    --text: #e5ebe8;
+    --muted: #a3b0aa;
+    --accent: #6fc3a0;
+    --accent-text: #10241c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main,
+header,
+footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+a {
+  color: var(--accent);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.site-name {
+  margin-right: auto;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.github {
+  font-weight: 600;
+}
+
+select {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: 1.7rem;
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 32px 0 12px;
+  font-size: 1.2rem;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.game {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.game strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.game span {
+  opacity: 0.9;
+}
+
+.projects {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects > li,
+.choice,
+.diagram .box {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.projects h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.projects p {
+  margin: 0 0 8px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li {
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.choices {
+  display: grid;
+  gap: 10px;
+}
+
+.choice h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.choice p {
+  margin: 0;
+}
+
+.diagram {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+
+.diagram .arrow {
+  color: var(--muted);
+}
+
+.diagram .server {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+}
+
+.diagram .row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.diagram .box small {
+  display: block;
+  color: var(--muted);
+}
+
+.diagram .label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  margin-top: 48px;
+  padding-bottom: 32px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

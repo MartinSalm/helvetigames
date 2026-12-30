@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="platform.pageTitle">La plateforme · helvetigames.ch</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/i18n.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="site-name" href="/">helvetigames.ch</a>
+      <a class="github" href="https://github.com/MartinSalm">GitHub</a>
+      <select id="language" aria-label="Langue · Sprache · Lingua · Language">
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="en">English</option>
+      </select>
+    </header>
+    <main>
+      <p><a href="/" data-i18n="common.home">← Accueil</a></p>
+      <h1 data-i18n="common.platform">La plateforme</h1>
+      <p class="lead" data-i18n="platform.lead">
+        Un seul serveur Hetzner, créé avec Terraform, fait tourner Kubernetes (k3s) pour tous mes sites. Chaque site a
+        son propre espace, derrière une seule entrée en HTTPS, et Argo CD déploie les jeux depuis Git.
+      </p>
+      <ul class="links">
+        <li><a href="https://github.com/MartinSalm/portfolio-infra" data-i18n="common.code">Le code sur GitHub</a></li>
+      </ul>
+
+      <h2 data-i18n="platform.diagramTitle">Le chemin d'une visite</h2>
+      <div class="diagram">
+        <div class="box">
+          <span data-i18n="platform.visitor">Un visiteur</span>
+          <small>helvetigames.ch · rent-or-buy.ch</small>
+        </div>
+        <div class="arrow">↓</div>
+        <div class="server">
+          <p class="label" data-i18n="platform.server">Serveur Hetzner, créé par Terraform, avec k3s</p>
+          <div class="box">
+            Traefik
+            <small data-i18n="platform.entry">Gateway API, HTTPS par cert-manager et Let's Encrypt</small>
+          </div>
+          <div class="arrow" data-i18n="platform.byPath">↓ selon le domaine et le chemin</div>
+          <div class="row">
+            <div class="box">helvetigames<small data-i18n="platform.thisSite">ce site</small></div>
+            <div class="box">swiss-time-guess<small>/timeguess/</small></div>
+            <div class="box">chronology<small>/chronology/</small></div>
+            <div class="box">rent-vs-buy<small data-i18n="platform.ownDatabase">avec sa propre base</small></div>
+          </div>
+          <div class="arrow">↓</div>
+          <div class="box">
+            <span data-i18n="platform.sharedDatabase">PostgreSQL partagé</span>
+            <small data-i18n="platform.sharedDatabaseDetail">une base et un utilisateur par jeu</small>
+          </div>
+          <div class="box">
+            Argo CD
+            <small data-i18n="platform.argoDetail">compare le cluster à Git et applique ce qui a changé</small>
+          </div>
+        </div>
+        <div class="arrow">↑</div>
+        <div class="row">
+          <div class="box">GitHub<small data-i18n="platform.githubDetail">le code et les manifestes</small></div>
+          <div class="box">GitHub Actions<small data-i18n="platform.ciDetail">tests, images pour ARM</small></div>
+          <div class="box">GHCR<small data-i18n="platform.registryDetail">les images</small></div>
+        </div>
+      </div>
+
+      <h2 data-i18n="common.choices">Les choix</h2>
+      <div class="choices">
+        <section class="choice">
+          <h3 data-i18n="platform.oneServerTitle">Un serveur pour tout</h3>
+          <p data-i18n="platform.oneServerText">
+            Le coût suit la mémoire, pas le nombre de sites. Un serveur de 3,7 GiB héberge tous les sites, chacun dans
+            son propre namespace Kubernetes. Terraform crée le serveur, sa clé SSH et son pare-feu (ports 22, 80 et 443
+            seulement), et cloud-init installe k3s au premier démarrage.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="platform.gitopsTitle">Git décide de la production</h3>
+          <p data-i18n="platform.gitopsText">
+            Pour les jeux et ce site, chaque merge construit les images, les publie sur GHCR et écrit leur version dans
+            Git. Argo CD, dans le cluster, applique ce qui a changé, et annule les changements faits à la main. Leur CI
+            n'a aucun accès au cluster.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="platform.closedTitle">L'API Kubernetes reste fermée</h3>
+          <p data-i18n="platform.closedText">
+            L'API Kubernetes et la page d'Argo CD ne sont pas exposées à Internet : on y accède par un tunnel SSH.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="platform.memoryTitle">Chaque MiB compte</h3>
+          <p data-i18n="platform.memoryText">
+            k3s seul prend environ 1,2 GiB et il reste environ 1 GiB pour les sites. D'où une seule copie du backend
+            par jeu, et un seul PostgreSQL partagé, avec une base et un utilisateur par jeu : environ 80 à 130 MiB
+            économisés par jeu. Un serveur plus grand reste possible, une ligne de Terraform.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="platform.domainTitle">Un domaine, un chemin par jeu</h3>
+          <p data-i18n="platform.domainText">
+            Les jeux vivent sous helvetigames.ch, chacun à son chemin. La route enlève le préfixe avant d'atteindre
+            les pods, et le frontend utilise des adresses relatives : la même image tourne aussi à la racine, en local.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="platform.backupTitle">Pas de sauvegarde pour les jeux</h3>
+          <p data-i18n="platform.backupText">
+            Les tâches des jeux reconstruisent les photos et les parties à venir : seul le classement du jour serait
+            perdu. Le monitoring viendra plus tard, avec plus de sites sur le serveur.
+          </p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="platform.whyTitle">Pourquoi Kubernetes</h3>
+          <p data-i18n="platform.whyText">
+            Ces sites n'en ont pas besoin : Docker Compose sur un serveur suffirait. Le but est d'apprendre et de
+            montrer comment faire tourner des applications sur Kubernetes, avec une infrastructure écrite en
+            Terraform.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a href="https://github.com/MartinSalm/helvetigames" data-i18n="common.sourceOfThisSite">Le code de ce site</a>
+    </footer>
+  </body>
+</html>
