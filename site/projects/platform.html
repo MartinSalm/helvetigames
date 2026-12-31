@@ -110,8 +110,7 @@
         <section class="choice">
           <h3 data-i18n="platform.backupTitle">Pas de sauvegarde pour les jeux</h3>
           <p data-i18n="platform.backupText">
-            Les tâches des jeux reconstruisent les photos et les parties à venir : seul le classement du jour serait
-            perdu. Le monitoring viendra plus tard, avec plus de sites sur le serveur.
+            Les tâches des jeux reconstruisent les photos et les parties à venir : seul le classement du jour serait perdu.
           </p>
         </section>
         <section class="choice">
@@ -121,6 +120,18 @@
             montrer comment faire tourner des applications sur Kubernetes, avec une infrastructure écrite en
             Terraform.
           </p>
+        </section>
+      </div>
+      <h2 data-i18n="platform.nextTitle">La suite, avec un serveur plus grand</h2>
+      <p data-i18n="platform.nextLead">Deux briques que je sais ajouter, mais qui ne tiennent pas dans le 1 GiB de mémoire libre. Elles attendent un serveur plus grand.</p>
+      <div class="choices">
+        <section class="choice">
+          <h3 data-i18n="platform.backupNextTitle">Des sauvegardes testées</h3>
+          <p data-i18n="platform.backupNextText">Chaque nuit, un CronJob fait un pg_dump du PostgreSQL partagé et l'envoie hors du serveur, dans un stockage objet. Une sauvegarde jamais restaurée ne vaut rien : un deuxième job la restaure chaque semaine dans une base vide et vérifie les données.</p>
+        </section>
+        <section class="choice">
+          <h3 data-i18n="platform.monitoringNextTitle">L'observabilité</h3>
+          <p data-i18n="platform.monitoringNextText">Prometheus pour les métriques, Grafana pour les tableaux de bord, Loki pour les logs. Les alertes portent sur les symptômes qu'un visiteur remarque (site qui ne répond plus, erreurs, lenteur), pas sur chaque pic de processeur. Coût : environ 1 GiB de mémoire, tout ce qui reste aujourd'hui.</p>
         </section>
       </div>
     </main>

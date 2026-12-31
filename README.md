@@ -40,9 +40,16 @@ flowchart TB
 - **The Kubernetes API stays closed.** It is not exposed to the internet, and neither is Argo CD's page: both are reached through an SSH tunnel.
 - **Every MiB counts.** k3s alone takes about 1.2 GiB, which leaves about 1 GiB for the sites. So each game runs one backend copy online, and the games share one PostgreSQL, with a database and a user per game so no game can read another's data: about 80 to 130 MiB saved per game. A bigger server stays the fallback, one line of Terraform.
 - **One domain, one path per game.** The games live under helvetigames.ch. Each game's route removes its prefix before the request reaches its pods, and its frontend uses relative addresses, so the same image also runs at the root locally.
-- **No backups for the games.** Their jobs rebuild the photos and the upcoming rounds: only the day's leaderboard would be lost. Monitoring comes later, once more sites share the server.
+- **No backups for the games.** Their jobs rebuild the photos and the upcoming rounds: only the day's leaderboard would be lost.
 
 Each project's own decisions are on its page of the site, and in its README.
+
+## Next, with a bigger server
+
+Two pieces I know how to add, but that don't fit in the ~1 GiB of free memory:
+
+- **Tested backups.** Every night, a CronJob runs `pg_dump` on the shared PostgreSQL and sends the dump off the server, to object storage. A backup never restored is worth nothing: a second job restores it every week into an empty database and checks the data.
+- **Observability.** Prometheus for metrics, Grafana for dashboards, Loki for logs. Alerts fire on the symptoms a visitor notices (site down, errors, slowness), not on every CPU spike. Cost: about 1 GiB of memory, all that is left today.
 
 ## This site
 
