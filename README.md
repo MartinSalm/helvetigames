@@ -11,6 +11,7 @@ This repository is the home page of the site, and an overview of how everything 
 | **The platform** | One server, created with Terraform, running Kubernetes for all of them | | [portfolio-infra](https://github.com/MartinSalm/portfolio-infra) |
 | Swiss Time Guess | A daily game: recognise a Swiss place from an aerial photo taken in 1946 | [helvetigames.ch/timeguess](https://helvetigames.ch/timeguess/) | [swiss-time-guess](https://github.com/MartinSalm/swiss-time-guess) |
 | Chronology | A daily game: put five Swiss events in date order | [helvetigames.ch/chronology](https://helvetigames.ch/chronology/) | [chronology](https://github.com/MartinSalm/chronology) |
+| Lutte suisse | A live Swiss wrestling fight: counter the opponent's throws, then throw him on his back | [helvetigames.ch/lutte-suisse](https://helvetigames.ch/lutte-suisse/) | [lutte-suisse](https://github.com/MartinSalm/lutte-suisse) |
 | Swiss Rent vs Buy | A calculator that compares renting with buying a home in Switzerland | [rent-or-buy.ch](https://rent-or-buy.ch) | [swiss-rent-vs-buy](https://github.com/MartinSalm/swiss-rent-vs-buy) |
 
 ## The platform
@@ -23,6 +24,7 @@ flowchart TB
     traefik -->|/| home[helvetigames: this site]
     traefik -->|/timeguess/| timeguess[swiss-time-guess]
     traefik -->|/chronology/| chronology[chronology]
+    traefik -->|/lutte-suisse/| lutte[lutte-suisse: static, no database]
     traefik -->|rent-or-buy.ch| rentvsbuy[rent-vs-buy, with its own PostgreSQL]
     timeguess --> postgres[(Shared PostgreSQL: one database and one user per game)]
     chronology --> postgres

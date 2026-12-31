@@ -16,6 +16,8 @@ export default {
   "home.title": "Play",
   "home.timeGuessLine": "Find the place from photos",
   "home.chronologyLine": "Put 5 Swiss events in order",
+  "home.lutteName": "Swiss wrestling",
+  "home.lutteLine": "Throw your opponent on his back in the sawdust",
   "home.workTitle": "My work",
   "home.workIntro": "The platform I built, and the three applications running on it. Each page explains the choices made, and why.",
   "home.rentVsBuyLine": "Renting or buying a home in Switzerland: a calculator with the rules of Swiss banks and the costs of each canton.",

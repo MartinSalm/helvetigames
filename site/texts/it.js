@@ -16,6 +16,8 @@ export default {
   "home.title": "Gioca",
   "home.timeGuessLine": "Trova il luogo dalle foto",
   "home.chronologyLine": "Metti in ordine 5 eventi svizzeri",
+  "home.lutteName": "Lotta svizzera",
+  "home.lutteLine": "Metti il tuo avversario sulla schiena nella segatura",
   "home.workTitle": "Il mio lavoro",
   "home.workIntro": "La piattaforma che ho costruito, e le tre applicazioni che ci girano. Ogni pagina spiega le scelte fatte, e perché.",
   "home.rentVsBuyLine": "Affittare o comprare casa in Svizzera: un calcolatore con le regole delle banche svizzere e i costi di ogni cantone.",

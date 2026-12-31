@@ -16,6 +16,8 @@ export default {
   "home.title": "Spielen",
   "home.timeGuessLine": "Finde den Ort anhand von Fotos",
   "home.chronologyLine": "Bring 5 Schweizer Ereignisse in die richtige Reihenfolge",
+  "home.lutteName": "Schwingen",
+  "home.lutteLine": "Leg deinen Gegner ins Sägemehl, flach auf den Rücken",
   "home.workTitle": "Meine Arbeit",
   "home.workIntro": "Die Plattform, die ich gebaut habe, und die drei Anwendungen, die darauf laufen. Jede Seite erklärt die Entscheidungen und warum.",
   "home.rentVsBuyLine": "Mieten oder kaufen in der Schweiz: ein Rechner mit den Regeln der Schweizer Banken und den Kosten jedes Kantons.",
