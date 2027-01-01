@@ -7,4 +7,4 @@ resources:
 images:
   - name: helvetigames
     newName: ghcr.io/martinsalm/helvetigames
-    newTag: 6f438b228878455445dab968a88f8a14ca90247f
+    newTag: 045da2958246575dfaf6b8f7cdada2a2056232ff
