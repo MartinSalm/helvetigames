@@ -55,6 +55,8 @@ Two pieces I know how to add, but that don't fit in the ~1 GiB of free memory:
 
 ## This site
 
+The home page shows only the games. The projects and the platform are on [/portfolio](https://helvetigames.ch/portfolio), the page to send to recruiters. No link leads there from the home page.
+
 Plain HTML and CSS in [site/](site/), served by nginx: no framework, no build step, no tracking. The pages are written in French. [site/i18n.js](site/i18n.js) replaces the text of every element marked `data-i18n` with the dictionary of the chosen language, from [site/texts/](site/texts/). It keeps the choice under the key `language`, the one the games use on the same domain, so one choice applies everywhere.
 
 Run it locally, with Docker:

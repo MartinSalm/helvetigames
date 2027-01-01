@@ -12,7 +12,8 @@ export default {
   "notFound.title": "Pagina non trovata",
   "notFound.text": "Questa pagina non esiste.",
 
-  "home.pageTitle": "helvetigames.ch · Giochi svizzeri e progetti",
+  "home.pageTitle": "helvetigames.ch · Giochi svizzeri",
+  "portfolio.pageTitle": "Portfolio · helvetigames.ch",
   "home.title": "Gioca",
   "home.timeGuessLine": "Trova il luogo dalle foto",
   "home.chronologyLine": "Metti in ordine 5 eventi svizzeri",
