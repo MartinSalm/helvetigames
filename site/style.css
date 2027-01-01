@@ -119,6 +119,35 @@ h2 {
   opacity: 0.9;
 }
 
+.games.large {
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.large .game {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 140px;
+  padding: 24px;
+  border-radius: 14px;
+  transition: transform 0.15s;
+}
+
+.large .game:hover,
+.large .game:focus-visible {
+  transform: translateY(-3px);
+}
+
+.large .game strong {
+  margin-bottom: 6px;
+  font-size: 1.5rem;
+}
+
+.large .game span {
+  font-size: 1.05rem;
+}
+
 .featured {
   display: grid;
   gap: 12px;
